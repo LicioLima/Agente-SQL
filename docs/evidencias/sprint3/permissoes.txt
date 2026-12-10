@@ -1,0 +1,11 @@
+OK   Ler a Gold               esperado: permitido  obtido: permitido
+OK   Ler a Silver             esperado: negado     obtido: negado (InsufficientPrivilege)
+OK   Ler a Bronze             esperado: negado     obtido: negado (InsufficientPrivilege)
+OK   Apagar dados da Gold     esperado: negado     obtido: negado (InsufficientPrivilege)
+OK   Alterar dados da Gold    esperado: negado     obtido: negado (InsufficientPrivilege)
+OK   Inserir dados na Gold    esperado: negado     obtido: negado (InsufficientPrivilege)
+OK   Criar tabela na Gold     esperado: negado     obtido: negado (InsufficientPrivilege)
+OK   Apagar tabela da Gold    esperado: negado     obtido: negado (InsufficientPrivilege)
+OK   Ler o log do agente      esperado: negado     obtido: negado (InsufficientPrivilege)
+
+Resultado: todas as permissões conforme o esperado

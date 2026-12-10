@@ -1,0 +1,4 @@
+docs/evidencias/sprint3/avaliacao_com_definicoes_20261123_1009.csv: 30/30
+docs/evidencias/sprint3/avaliacao_sem_definicoes_20261123_1012.csv: 28/30
+   17 esperado=12697.0 agente=12698
+   25 esperado=94983.0 agente=94990

@@ -1,0 +1,5 @@
+dbt-core==1.12.6
+dbt-postgres==1.9.1
+psycopg[binary]==3.3.8
+langchain-anthropic==1.7.12
+langchain-core==1.8.4

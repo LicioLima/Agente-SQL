@@ -1,0 +1,46 @@
+name: olist
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: olist-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-olist}
+      POSTGRES_USER: ${POSTGRES_USER:-olist_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no arquivo .env}
+    ports:
+      # Exposto só para a máquina local (DBeaver, psql). Não acessível pela rede.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Contêiner de execução: Python, dbt e psql. Evita depender da versão de Python da máquina.
+  runner:
+    build: ./docker/runner
+    container_name: olist-runner
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB:-olist}
+      PGUSER: ${POSTGRES_USER:-olist_admin}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      DBT_PROFILES_DIR: /app/dbt
+      RAW_DATA_DIR: /app/data/raw
+      AGENTE_DB_PASSWORD: ${AGENTE_DB_PASSWORD}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - ./:/app
+    working_dir: /app
+    profiles: ["tools"]
+
+volumes:
+  pgdata:

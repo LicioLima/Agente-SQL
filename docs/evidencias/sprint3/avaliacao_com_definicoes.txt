@@ -1,0 +1,45 @@
+ Container olist-postgres Running 
+ Container olist-postgres Waiting 
+ Container olist-postgres Healthy 
+ Container olist-runner-run-51a8ed8b1dbf Creating 
+ Container olist-runner-run-51a8ed8b1dbf Created 
+ 1 OK   esperado=13494400.74    agente=13494400.74
+ 2 OK   esperado=98199.0        agente=98199
+ 3 OK   esperado=137.42         agente=137.42
+ 4 OK   esperado=6.77           agente=6.77
+ 5 OK   esperado=4.0864         agente=4.0864
+ 6 OK   esperado=2241126.29     agente=2241126.29
+ 7 OK   esperado=6108492.27     agente=6108492.27
+ 8 OK   esperado=7341182.41     agente=7341182.41
+ 9 OK   esperado=44375.0        agente=44375
+10 OK   esperado=2017-11        agente=2017-11
+11 OK   esperado=1003862.14     agente=1003862.14
+12 OK   esperado=137.14         agente=137.14
+13 OK   esperado=5.65           agente=5.65
+14 OK   esperado=4.0891         agente=4.09
+15 OK   esperado=SP             agente=SP
+16 OK   esperado=5163867.22     agente=5163867.22
+17 OK   esperado=12697.0        agente=12697
+18 OK   esperado=136.87         agente=136.87
+19 OK   esperado=2.76           agente=2.76
+20 OK   esperado=7647.0         agente=7647
+21 OK   esperado=beleza_saude   agente=beleza_saude
+22 OK   esperado=1255695.13     agente=1255695.13
+23 OK   esperado=112101.0       agente=112101
+24 OK   esperado=229237.63      agente=229237.63
+25 OK   esperado=94983.0        agente=94983
+26 OK   esperado=3053.0         agente=3053
+27 OK   esperado=12.5           agente=12.50
+28 OK   esperado=625.0          agente=625
+29 OK   esperado=2.2706         agente=2.27
+30 OK   esperado=4.2902         agente=4.29
+
+Acertos: 30/30 (100.0%)
+  total              6/6
+  tempo              8/8
+  geografia          6/6
+  produto            4/4
+  clientes_operacao  6/6
+Tempo médio: 5.0s por pergunta
+Tokens: 126206 entrada, 9837 saída
+Detalhes: docs/evidencias/sprint3/avaliacao_com_definicoes_20261123_1009.csv

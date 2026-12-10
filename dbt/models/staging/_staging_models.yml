@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Pedidos da Olist tipados. Grão de um pedido.
+    columns:
+      - name: order_id
+        description: Identificador do pedido.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: Cliente do pedido (um customer_id por pedido na Olist).
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: order_status
+        description: Status do pedido, em minúsculas.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [delivered, shipped, canceled, unavailable, invoiced, processing, created, approved]
+      - name: purchased_at
+        description: Data e hora da compra.
+        data_tests: [not_null]
+      - name: delivered_customer_at
+        description: Data e hora da entrega ao cliente (nula se não entregue).
+      - name: estimated_delivery_date
+        description: Data estimada de entrega informada ao cliente.
+
+  - name: stg_order_items
+    description: Itens dos pedidos. Grão de um item (order_id + order_item_id).
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [order_id, order_item_id]
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: price
+        description: Preço do item, sem frete.
+        data_tests: [not_null, nao_negativo]
+      - name: freight_value
+        description: Frete do item.
+        data_tests: [not_null, nao_negativo]
+
+  - name: stg_order_payments
+    description: Pagamentos dos pedidos. Grão de um pagamento (order_id + payment_sequential).
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [order_id, payment_sequential]
+    columns:
+      - name: order_id
+        data_tests: [not_null]
+      - name: payment_value
+        data_tests: [not_null, nao_negativo]
+
+  - name: stg_order_reviews
+    description: >
+      Avaliações deduplicadas: uma por pedido, a mais recente. A coluna reviews_no_pedido
+      informa quantas avaliações o pedido tinha na origem.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: review_score
+        description: Nota de 1 a 5.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: review_comment_message
+        description: Texto livre do comentário. Não é exposto na Gold (LGPD).
+
+  - name: stg_customers
+    description: Clientes. Grão de um customer_id.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: customer_unique_id
+        description: Identificador da pessoa (anonimizado pela Olist).
+        data_tests: [not_null]
+
+  - name: stg_sellers
+    description: Vendedores. Grão de um vendedor.
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+
+  - name: stg_products
+    description: Produtos com a categoria traduzida para o inglês. Grão de um produto.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: stg_geolocation
+    description: Coordenada média por prefixo de CEP. Grão de um prefixo.
+    columns:
+      - name: zip_code_prefix
+        data_tests: [unique, not_null]

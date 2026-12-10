@@ -1,0 +1,26 @@
+﻿docker :  Container olist-postgres Running 
+No linha:3 caractere:1
++ docker compose run --rm runner sh -c "psql -c 'select * from gold.met ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container olist-postgres Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container olist-postgres Waiting 
+ Container olist-postgres Healthy 
+ Container olist-runner-run-644bae7393c2 Creating 
+ Container olist-runner-run-644bae7393c2 Created 
+-[ RECORD 1 ]-----+------------
+periodo_inicio    | 2016-09-04
+periodo_fim       | 2018-10-17
+pedidos           | 98199
+faturamento       | 13494400.74
+frete             | 2241126.29
+ticket_medio      | 137.42
+pedidos_entregues | 96476
+pedidos_atrasados | 6535
+pct_atraso        | 6.77
+avaliacoes        | 98673
+nota_media        | 4.0864
+
+ ano_mes | pedidos | faturamento | ticket_medio | pct_atraso | nota_media 
+---------+---------+-------------+--------------+------------+------------

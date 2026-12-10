@@ -1,0 +1,170 @@
+version: 2
+
+models:
+  - name: dim_clientes
+    description: Clientes com localização. Grão de um customer_id.
+    columns:
+      - name: customer_id
+        description: Identificador do cliente no pedido.
+        data_tests: [unique, not_null]
+      - name: customer_unique_id
+        description: Identificador da pessoa. Use para contar clientes distintos.
+        data_tests: [not_null]
+      - name: uf
+        description: Estado (sigla).
+
+  - name: dim_vendedores
+    description: Vendedores com localização. Grão de um vendedor.
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+      - name: uf
+        description: Estado (sigla).
+
+  - name: dim_produtos
+    description: Produtos com categoria em português e inglês. Grão de um produto.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: categoria
+        description: Categoria em português; 'sem_categoria' quando a origem não informa.
+        data_tests: [not_null]
+
+  - name: dim_datas
+    description: Calendário do primeiro ao último dia de compra. Grão de um dia.
+    columns:
+      - name: data
+        data_tests: [unique, not_null]
+      - name: ano_mes
+        description: Mês no formato AAAA-MM.
+
+  - name: fct_itens_pedido
+    description: >
+      Itens vendidos, com o status do pedido. Grão de um item (order_id + order_item_id).
+      Use para faturamento por produto, categoria ou vendedor, sempre filtrando pedido_valido.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [order_id, order_item_id]
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_pedidos')
+                field: order_id
+      - name: data_compra
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_datas')
+                field: data
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_clientes')
+                field: customer_id
+      - name: seller_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_vendedores')
+                field: seller_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_produtos')
+                field: product_id
+      - name: pedido_valido
+        description: "{{ doc('pedido_valido') }}"
+        data_tests: [not_null]
+      - name: preco
+        description: Preço do item, sem frete.
+        data_tests: [not_null, nao_negativo]
+      - name: frete
+        description: Frete do item.
+        data_tests: [not_null, nao_negativo]
+
+  - name: fct_pedidos
+    description: >
+      Pedidos com valores já agregados por pedido (itens, frete, pagamentos), entrega e avaliação.
+      Grão de um pedido. Itens e pagamentos são somados antes da junção, então nenhum valor é multiplicado.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_clientes')
+                field: customer_id
+      - name: data_compra
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_datas')
+                field: data
+      - name: pedido_valido
+        description: "{{ doc('pedido_valido') }}"
+        data_tests: [not_null]
+      - name: valor_itens
+        description: Soma do preço dos itens do pedido, sem frete.
+        data_tests: [not_null, nao_negativo]
+      - name: valor_frete
+        description: Soma do frete dos itens do pedido.
+        data_tests: [not_null, nao_negativo]
+      - name: valor_pago
+        description: Soma dos pagamentos do pedido (pode incluir juros e vouchers). Não é o faturamento oficial.
+      - name: entregue_com_atraso
+        description: "{{ doc('pct_atraso') }}"
+      - name: nota_avaliacao
+        description: "{{ doc('nota_media') }}"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+  - name: metricas_mensais
+    description: As cinco métricas oficiais e o frete por mês de compra. Grão de um mês (ano_mes).
+    columns:
+      - name: ano_mes
+        data_tests: [unique, not_null]
+      - name: pedidos
+        description: "{{ doc('pedidos') }}"
+      - name: faturamento
+        description: "{{ doc('faturamento') }}"
+      - name: frete
+        description: "{{ doc('frete') }}"
+      - name: ticket_medio
+        description: "{{ doc('ticket_medio') }}"
+      - name: pct_atraso
+        description: "{{ doc('pct_atraso') }}"
+      - name: nota_media
+        description: "{{ doc('nota_media') }}"
+
+  - name: metricas_oficiais
+    description: Valor oficial de cada métrica para a base inteira. Uma linha.
+    columns:
+      - name: pedidos
+        description: "{{ doc('pedidos') }}"
+        data_tests: [not_null]
+      - name: faturamento
+        description: "{{ doc('faturamento') }}"
+        data_tests: [not_null]
+      - name: frete
+        description: "{{ doc('frete') }}"
+      - name: ticket_medio
+        description: "{{ doc('ticket_medio') }}"
+      - name: pct_atraso
+        description: "{{ doc('pct_atraso') }}"
+      - name: nota_media
+        description: "{{ doc('nota_media') }}"

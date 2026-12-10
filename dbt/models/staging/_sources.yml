@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Dados brutos da Olist carregados pelo script ingestion/load_bronze.py (todas as colunas como texto).
+    schema: bronze
+    tables:
+      - name: orders
+      - name: order_items
+      - name: order_payments
+      - name: order_reviews
+      - name: customers
+      - name: sellers
+      - name: products
+      - name: geolocation
+      - name: product_category_translation

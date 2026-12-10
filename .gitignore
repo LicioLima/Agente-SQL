@@ -1,0 +1,19 @@
+# Credenciais
+.env
+
+# Dados (baixados do Kaggle, não versionados)
+data/raw/*
+!data/raw/.gitkeep
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
